@@ -1,4 +1,4 @@
-# Public gyro-api template. Keep disabled until ADR 0006 is revisited.
+# Public gyro-api contract gate. ADR 0006 (Actions pause) applies only to the private ops repo.
 name: API contract
 
 on:
