@@ -761,7 +761,7 @@ class CheckoutIdempotencyIntegrationTest(
         @Test
         fun `checkout for active subscriber starts period from current period end`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             val periodStart = now.minus(15, ChronoUnit.DAYS)
             val periodEnd = now.plus(15, ChronoUnit.DAYS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)

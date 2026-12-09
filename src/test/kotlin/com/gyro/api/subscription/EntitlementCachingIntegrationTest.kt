@@ -88,7 +88,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `first request computes from subscription and stores in Redis`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             val first = cachedEntitlementService.getEntitlement(userId)
@@ -106,7 +106,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `second request returns cached value`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             val first = cachedEntitlementService.getEntitlement(userId)
@@ -123,7 +123,7 @@ class EntitlementCachingIntegrationTest(
     @Test
     fun `expired subscription exposes no premium features`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         seedSubscription(
             userId,
             planId,
@@ -141,7 +141,7 @@ class EntitlementCachingIntegrationTest(
     @Test
     fun `period ending at current instant is expired`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(30, ChronoUnit.DAYS), now)
 
         val entitlement = entitlementService.compute(userId)
@@ -153,7 +153,7 @@ class EntitlementCachingIntegrationTest(
     @Test
     fun `inactive feature definitions fail closed for active subscriptions`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         seedSubscription(
             userId,
             planId,
@@ -201,7 +201,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `invalidation forces recomputation with latest state`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
 
             // Given: User has no subscription (FREE)
             val free = cachedEntitlementService.getEntitlement(userId)
@@ -219,7 +219,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `invalidation after renewal reflects new period end`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             val periodEnd = now.plus(15, ChronoUnit.DAYS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), periodEnd)
 
@@ -239,7 +239,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `invalidation after expiration reflects EXPIRED status`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(30, ChronoUnit.DAYS), now.minus(1, ChronoUnit.DAYS))
 
             cachedEntitlementService.getEntitlement(userId)
@@ -254,7 +254,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `invalidation after deletion returns FREE`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             cachedEntitlementService.getEntitlement(userId)
@@ -275,7 +275,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `entitlement computed from database when cache read fails`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             // When: Entitlement is requested (cache miss on first request)
@@ -289,7 +289,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `cache write failure does not break request`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             // When: Request entitlement
@@ -308,7 +308,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `expired cache entry is ignored and recomputed`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             // Given: Cache is populated
@@ -335,7 +335,7 @@ class EntitlementCachingIntegrationTest(
         fun `different users have separate cache entries`() {
             val userA = createUser()
             val userB = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
 
             seedSubscription(userA, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
@@ -351,7 +351,7 @@ class EntitlementCachingIntegrationTest(
         fun `invalidating one user does not affect another`() {
             val userA = createUser()
             val userB = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
 
             seedSubscription(userA, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
             seedSubscription(userB, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
@@ -374,7 +374,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `active subscription produces ACTIVE entitlement`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             val entitlement = cachedEntitlementService.getEntitlement(userId)
@@ -384,7 +384,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `expired subscription produces EXPIRED entitlement`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.EXPIRED, now.minus(60, ChronoUnit.DAYS), now.minus(1, ChronoUnit.DAYS))
 
             val entitlement = cachedEntitlementService.getEntitlement(userId)
@@ -404,7 +404,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `grace period produces GRACE_PERIOD entitlement`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(
                 userId, planId, SubscriptionStatus.GRACE_PERIOD,
                 now.minus(15, ChronoUnit.DAYS), now.plus(5, ChronoUnit.DAYS),
@@ -419,7 +419,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `billed blocked produces BILLED_BLOCKED entitlement`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.BILLED_BLOCKED, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             val entitlement = cachedEntitlementService.getEntitlement(userId)
@@ -436,7 +436,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `expired subscription always returns EXPIRED regardless of cache`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             val active = cachedEntitlementService.getEntitlement(userId)
@@ -461,7 +461,7 @@ class EntitlementCachingIntegrationTest(
         @Test
         fun `event is processed only once across multiple poll cycles`() {
             val userId = createUser()
-            val now = Instant.now()
+            val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
             seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, now.minus(15, ChronoUnit.DAYS), now.plus(15, ChronoUnit.DAYS))
 
             // Given: An outbox event exists for this user
