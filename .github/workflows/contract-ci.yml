@@ -35,10 +35,13 @@ jobs:
           ./gradlew --no-daemon generateOpenApi
           git diff --exit-code -- openapi/openapi.json
           test "$(sha256sum openapi/openapi.json | cut -d ' ' -f 1)" = "$(cat "$RUNNER_TEMP/openapi-first.sha256")"
-      - name: Validate OpenAPI syntax and schemas
-        uses: oasdiff/oasdiff-action/validate@v0
+      - uses: actions/setup-node@v4
         with:
-          spec: openapi/openapi.json
+          node-version: "22"
+      # Redocly uses JavaScript regular expressions, as OpenAPI does. oasdiff validate uses Go
+      # regular expressions and rejects the lookahead in the password pattern.
+      - name: Validate OpenAPI syntax and schemas
+        run: npx --yes @redocly/cli@2.89.0 lint --extends=minimal --format=summary openapi/openapi.json
       - name: Reject breaking changes to the released contract
         if: github.event_name == 'pull_request'
         uses: oasdiff/oasdiff-action/breaking@v0
