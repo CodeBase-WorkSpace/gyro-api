@@ -81,7 +81,7 @@ class SubscriptionLifecycleIntegrationTest(
     @Test
     fun `renewal extends the current paid period`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(15, ChronoUnit.DAYS)
         seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -103,7 +103,7 @@ class SubscriptionLifecycleIntegrationTest(
     fun `expiration when no renewal arrives`() {
         jdbcTemplate.update("update subscription_plans set grace_period_days = 0 where id = ?", planId)
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(60, ChronoUnit.DAYS)
         val periodEnd = now.minus(1, ChronoUnit.DAYS)
         val sub = seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -117,7 +117,7 @@ class SubscriptionLifecycleIntegrationTest(
     @Test
     fun `expiry is skipped when period end is in the future`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(15, ChronoUnit.DAYS)
         val sub = seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -133,7 +133,7 @@ class SubscriptionLifecycleIntegrationTest(
     @Test
     fun `user cancellation sets cancelAtPeriodEnd flag`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(15, ChronoUnit.DAYS)
         seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -162,7 +162,7 @@ class SubscriptionLifecycleIntegrationTest(
     @Test
     fun `grace period fields are set on subscription when entering grace`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(5, ChronoUnit.DAYS)
         val sub = seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -186,7 +186,7 @@ class SubscriptionLifecycleIntegrationTest(
     @Test
     fun `renewal from grace period clears grace fields`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(5, ChronoUnit.DAYS)
         val sub = seedSubscription(
@@ -210,7 +210,7 @@ class SubscriptionLifecycleIntegrationTest(
     @Test
     fun `reactivating expired subscription clears cancelAtPeriodEnd and grace fields`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(60, ChronoUnit.DAYS)
         val periodEnd = now.minus(1, ChronoUnit.DAYS)
         val sub = seedSubscription(
@@ -340,7 +340,7 @@ class SubscriptionLifecycleIntegrationTest(
     fun `manual grant reactivates expired subscription`() {
         val userId = createUser()
         val adminId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(60, ChronoUnit.DAYS)
         val periodEnd = now.minus(1, ChronoUnit.DAYS)
         seedSubscription(userId, planId, SubscriptionStatus.EXPIRED, periodStart, periodEnd)
@@ -364,7 +364,7 @@ class SubscriptionLifecycleIntegrationTest(
     fun `manual grant extends active subscription period`() {
         val userId = createUser()
         val adminId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(15, ChronoUnit.DAYS)
         seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -569,7 +569,7 @@ class SubscriptionLifecycleIntegrationTest(
     fun `lower tier manual grant cannot downgrade active paid subscription`() {
         val userId = createUser()
         val adminId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(15, ChronoUnit.DAYS)
         seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -715,7 +715,7 @@ class SubscriptionLifecycleIntegrationTest(
     @Test
     fun `renewal records RENEWAL event with before snapshot`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(15, ChronoUnit.DAYS)
         seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -733,7 +733,7 @@ class SubscriptionLifecycleIntegrationTest(
     @Test
     fun `cancellation records USER_CANCEL event with actor`() {
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(15, ChronoUnit.DAYS)
         seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -770,7 +770,7 @@ class SubscriptionLifecycleIntegrationTest(
     fun `period expiry records PERIOD_EXPIRED event`() {
         jdbcTemplate.update("update subscription_plans set grace_period_days = 0 where id = ?", planId)
         val userId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(60, ChronoUnit.DAYS)
         val periodEnd = now.minus(1, ChronoUnit.DAYS)
         val sub = seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
@@ -787,7 +787,7 @@ class SubscriptionLifecycleIntegrationTest(
     fun `billing block and unblock record correct events`() {
         val userId = createUser()
         val adminId = createUser()
-        val now = Instant.now()
+        val now = Instant.now().truncatedTo(ChronoUnit.MICROS)
         val periodStart = now.minus(15, ChronoUnit.DAYS)
         val periodEnd = now.plus(15, ChronoUnit.DAYS)
         seedSubscription(userId, planId, SubscriptionStatus.ACTIVE, periodStart, periodEnd)
