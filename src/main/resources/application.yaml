@@ -242,6 +242,7 @@ app:
     ttl: ${IDEMPOTENCY_KEY_TTL:24h}
     cleanup-cron: ${IDEMPOTENCY_KEY_CLEANUP_CRON:0 15 * * * *}
   billing:
+    price-activation-enabled: ${BILLING_PRICE_ACTIVATION_ENABLED:true}
     return-url: ${BILLING_RETURN_URL:https://api.gyrohealth.ir/api/v1/billing/payping/callback}
     frontend-return-url: ${BILLING_FRONTEND_RETURN_URL:https://app.gyrohealth.ir/profile/billing/verify}
     checkout-enabled: ${BILLING_CHECKOUT_ENABLED:true}

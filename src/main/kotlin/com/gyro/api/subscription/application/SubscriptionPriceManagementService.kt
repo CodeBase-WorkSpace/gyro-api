@@ -15,7 +15,6 @@ import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.jpa.domain.Specification
-import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import java.math.BigDecimal
@@ -132,7 +131,6 @@ class SubscriptionPriceManagementService(
         return PriceImpact(subscriptions.countActiveLockedToPrice(id), invoices.countOpenBySubscriptionPriceId(id), attempts.countPendingBySubscriptionPriceId(id), promotions.countActiveApplicableToPrice(id, price.planId))
     }
 
-    @Scheduled(fixedDelayString = "\${app.billing.price-activation-delay:60000}")
     @Transactional
     fun activateScheduledPrices() {
         val now = timeProvider.now()
