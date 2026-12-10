@@ -4,9 +4,9 @@
 
 **Kotlin and Spring Boot backend for Gyro, a Persian-first nutrition and health tracker.**
 
-[![CI](https://github.com/CodeBase-WorkSpace/gyro-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CodeBase-WorkSpace/gyro-api/actions/workflows/ci.yml)
-[![API contract](https://github.com/CodeBase-WorkSpace/gyro-api/actions/workflows/contract-ci.yml/badge.svg?branch=main)](https://github.com/CodeBase-WorkSpace/gyro-api/actions/workflows/contract-ci.yml)
-[![Release](https://img.shields.io/github/v/release/CodeBase-WorkSpace/gyro-api?sort=semver)](https://github.com/CodeBase-WorkSpace/gyro-api/releases)
+[![CI](https://github.com/gyrofit/gyro-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gyrofit/gyro-api/actions/workflows/ci.yml)
+[![API contract](https://github.com/gyrofit/gyro-api/actions/workflows/contract-ci.yml/badge.svg?branch=main)](https://github.com/gyrofit/gyro-api/actions/workflows/contract-ci.yml)
+[![Release](https://img.shields.io/github/v/release/gyrofit/gyro-api?sort=semver)](https://github.com/gyrofit/gyro-api/releases)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSE)
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
@@ -19,7 +19,7 @@
 
 ---
 
-Gyro API serves the versioned HTTP API for [Gyro Web](https://github.com/CodeBase-WorkSpace/gyro-web). It handles
+Gyro API serves the versioned HTTP API for [Gyro Web](https://github.com/gyrofit/gyro-web). It handles
 authentication, foods and meals, goals, progress, notifications, subscriptions and billing.
 
 This repository is standalone. It holds the source, PostgreSQL migrations, the OpenAPI contract, tests, a local Compose
@@ -158,10 +158,10 @@ The contributor configuration keeps outbound services safe by default:
 
 A version tag such as `v0.1.0` starts the [release workflow](.github/workflows/release.yml). It builds the image, pushes
 it to the GitHub Container Registry, and writes the image digest and the source commit in the
-[GitHub release](https://github.com/CodeBase-WorkSpace/gyro-api/releases).
+[GitHub release](https://github.com/gyrofit/gyro-api/releases).
 
 ```bash
-docker pull ghcr.io/codebase-workspace/gyro-api:v0.1.0
+docker pull ghcr.io/gyrofit/gyro-api:v0.1.1
 ```
 
 Deployments pin the image by digest, not by tag.
